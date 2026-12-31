@@ -520,7 +520,7 @@ current routing block against none, project skill installed in both arms.
 - [PR #9](https://github.com/kristianrolando/cross-agent-handoff/pull/9): 18 of 18 hosted checks passed
   on `9e50f29`.
 - Routing block trial: on Codex (72 runs) the adopted block stops for another active writer 8/8
-  against 0/8 and leaves a valid status 6/6 against 1/6; on Antigravity (16 runs) both blocks did
-  equally well. Limits are in the same record.
-- Not covered: the new block on Claude Code, any real project using it, and the effect of the wording
+  against 0/8 and leaves a valid status 6/6 against 1/6; on Claude Code (16 runs) 4/4 against 0/4 on
+  both; on Antigravity (16 runs) both blocks did equally well. Limits are in the same record.
+- Not covered: any real project using the new block, and the effect of the wording
   that was shortened to make room.

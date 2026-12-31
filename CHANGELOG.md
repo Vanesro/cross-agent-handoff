@@ -26,7 +26,7 @@ Fixed:
 Changed (guidance):
 - The routing block names the five `task_status` values and says to ask the owner before editing
   another session's files, whatever the elapsed time. It stays under 160 words, so older wording is
-  shorter. The trial found a benefit on Codex, none on Antigravity, and did not cover Claude Code.
+  shorter. The trial found a benefit on Codex and Claude Code, none on Antigravity.
   Replace an earlier block only after reviewing local edits. Reasons, trial and limits:
   [real use and routing block trial](docs/evidence/real-use-2026-12-31.md).
 
