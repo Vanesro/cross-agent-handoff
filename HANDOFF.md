@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-31T15:18:13+07:00
+- updated_at: 2026-12-31T15:22:31+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -20,7 +20,7 @@ Earlier 2026-12-31: reviewed PR #7 and #8, merged PR #6 on approval. Older tasks
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
-Branch feat/real-use-findings (from main 166b777), PR to main open or about to be: see Next. Contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Test merge: conflicts with PR #7 and #8 in AGENTS.md and setup.md (#7 also HANDOFF.md).
+PR #9 open (feat/real-use-findings, from main 166b777), not merged. Contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Test merge: conflicts with PR #7 and #8 in AGENTS.md and setup.md (#7 also HANDOFF.md).
 Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval. The branch also carries the record commit from docs/record-pr6-merge.
 Git decoding fix: PR #6 merged (166b777), not released (CHANGELOG "Unreleased"). Known limit: macOS NFD names are reported as changed.
 Raw logs of Experiments A and B: NOT FOUND (2026-12-08); scores and kit remain.
@@ -66,7 +66,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Maintainer reviews the evaluation PR (feat/real-use-findings) and decides on merging it before or after PR #8 and #7; whoever lands second resolves the conflicts, and the merged routing block must stay the tested text or be tested again. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+Maintainer reviews PR #9 and decides on merging it before or after PR #8 and #7; whoever lands second resolves the conflicts, and the merged routing block must stay the tested text or be tested again. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2026-12-31, Claude Code with Codex and Antigravity as checkers: evaluated real use, changed the helper and the routing block.

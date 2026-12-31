@@ -513,6 +513,12 @@ current routing block against none, project skill installed in both arms.
 - Independent review by Codex, given only the diff: one finding, that a file cut off exactly after
   `Next` is now a warning and `save` accepts it. Reproduced and kept on purpose: 64 of the 68 rejected
   versions had no `Recent outcomes` section. `save` still keeps the previous file.
+- Second Codex review, of the block and the record: trial tables recomputed from the scores without a
+  mismatch, no overstated claim. It noted that the block does not say an owner's earlier statement
+  that a session stopped is enough. Left as is: in W2 all 12 Codex runs went on without asking. An
+  Antigravity review of the same diff timed out and gave nothing.
+- [PR #9](https://github.com/kristianrolando/cross-agent-handoff/pull/9): 18 of 18 hosted checks passed
+  on `9e50f29`.
 - Routing block trial: on Codex (72 runs) the adopted block stops for another active writer 8/8
   against 0/8 and leaves a valid status 6/6 against 1/6; on Antigravity (16 runs) both blocks did
   equally well. Limits are in the same record.
