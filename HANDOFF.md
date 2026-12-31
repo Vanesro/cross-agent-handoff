@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-31T15:15:57+07:00
+- updated_at: 2026-12-31T15:18:13+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -20,7 +20,7 @@ Earlier 2026-12-31: reviewed PR #7 and #8, merged PR #6 on approval. Older tasks
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
-Branch feat/real-use-findings (from main 166b777), PR to main open or about to be: see Next. Contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. It conflicts with PR #7 and #8 (both edit AGENTS.md, setup.md, CHANGELOG.md, HANDOFF.md).
+Branch feat/real-use-findings (from main 166b777), PR to main open or about to be: see Next. Contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Test merge: conflicts with PR #7 and #8 in AGENTS.md and setup.md (#7 also HANDOFF.md).
 Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval. The branch also carries the record commit from docs/record-pr6-merge.
 Git decoding fix: PR #6 merged (166b777), not released (CHANGELOG "Unreleased"). Known limit: macOS NFD names are reported as changed.
 Raw logs of Experiments A and B: NOT FOUND (2026-12-08); scores and kit remain.
