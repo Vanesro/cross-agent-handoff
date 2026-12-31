@@ -287,6 +287,38 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(handoff.validate(checkpoint() + '\n- task_status: done\n'))
         self.assertTrue(handoff.validate(checkpoint() + '\n## Next\nOther action\n'))
 
+    def test_adapted_checkpoint_is_reviewed_not_rejected(self):
+        # Shapes agents gave real checkpoints: renamed or merged sections and their own status wording.
+        text = checkpoint().replace('## Task\n', '## Task (OPEN): greeting\n').replace('## State\n', '## State and open work\n')
+        text = text.split('## Recent outcomes')[0].rstrip() + '\n'
+        text = text.replace('- task_status: partial\n', '- task_status: waiting_for_owner\n')
+        self.assertEqual(handoff.validate(text), [])
+        hints = handoff.structure_hints(text)
+        self.assertEqual(len(hints), 2, hints)
+        self.assertIn("task_status 'waiting_for_owner'", hints[0])
+        self.assertIn('blocked, done, in_progress, partial, superseded', hints[0])
+        self.assertIn('Recent outcomes, State, Task', hints[1])
+        self.target.write_text(checkpoint())
+        saved = json.loads(self.save(text).stdout)
+        self.assertEqual([w for w in saved['warnings'] if w in hints], hints)
+        self.cli('check', expected=1)
+        self.assertEqual(handoff.structure_hints(checkpoint()), [])
+
+    def test_damaged_checkpoint_is_still_rejected(self):
+        whole = checkpoint()
+        cut = whole.split('## Recent outcomes')[0] + '## Recent outcomes\n'  # Cut off after a heading.
+        cases = {'Empty section: Recent outcomes': cut,
+                 'More than one section: Next': whole + '\n## Next\nOther action\n',
+                 'Expected one nonempty section: Next': whole.split('## Next')[0],
+                 'Expected one task_status': whole.replace('- task_status: partial\n', '')}
+        for message, text in cases.items():
+            errors = handoff.validate(text)
+            self.assertTrue(any(message in error for error in errors), (message, errors))
+
+    def test_invalid_handoff_value_names_the_choices(self):
+        errors = handoff.validate(checkpoint().replace('- handoff: ready\n', '- handoff: in_progress\n'))
+        self.assertEqual(errors, ["handoff must be one of ready, recovery, working; got 'in_progress'"])
+
     def test_project_terms_are_not_template_placeholders(self):
         self.assertFalse(handoff.validate(checkpoint(next_step='Switch the upsert to INSERT OR REPLACE.')))
         self.assertTrue(handoff.validate(checkpoint(next_step='REPLACE with one actionable step.')))
