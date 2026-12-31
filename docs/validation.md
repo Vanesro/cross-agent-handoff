@@ -500,3 +500,21 @@ current routing block against none, project skill installed in both arms.
   `i18n.commitEncoding`, subjects still printed as escapes. Reproduced; the new test failed for both
   settings, then `git log` was asked for UTF-8. 116 tests pass locally on the same two Pythons.
 - Not covered: a real Windows machine with a non-Western code page, and a non-UTF-8 Linux locale.
+
+## Real use and routing block (2026-12-31)
+
+- Session logs and 154 committed checkpoints of one maintainer's projects were measured
+  ([counts, method and limits](evidence/real-use-2026-12-31.md)). In 56 substantial sessions 53 read
+  the checkpoint and 48 saved it; 4 loaded the skill. The v0.3.2 helper called 68 of the 154 versions
+  invalid; the changed helper calls 21 invalid.
+- Tests were committed before the helper change (`5e83a55`) and three failed. A fourth gap, an empty
+  section at the end of the file, was added the same way. 119 tests pass locally on macOS with
+  Python 3.9.6 and 3.15.2 (one Linux-only test skipped).
+- Independent review by Codex, given only the diff: one finding, that a file cut off exactly after
+  `Next` is now a warning and `save` accepts it. Reproduced and kept on purpose: 64 of the 68 rejected
+  versions had no `Recent outcomes` section. `save` still keeps the previous file.
+- Routing block trial: on Codex (72 runs) the adopted block stops for another active writer 8/8
+  against 0/8 and leaves a valid status 6/6 against 1/6; on Antigravity (16 runs) both blocks did
+  equally well. Limits are in the same record.
+- Not covered: the new block on Claude Code, any real project using it, and the effect of the wording
+  that was shortened to make room.
