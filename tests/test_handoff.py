@@ -308,6 +308,8 @@ class ProtocolTests(unittest.TestCase):
         whole = checkpoint()
         cut = whole.split('## Recent outcomes')[0] + '## Recent outcomes\n'  # Cut off after a heading.
         cases = {'Empty section: Recent outcomes': cut,
+                 'Empty section: Recent': cut.rstrip('\n'),  # Cut off right after the heading.
+                 'ready requires writer': whole.replace('- handoff: ready\n- writer: none', '- handoff: ready \n- writer: other'),
                  'More than one section: Next': whole + '\n## Next\nOther action\n',
                  'Expected one nonempty section: Next': whole.split('## Next')[0],
                  'Expected one task_status': whole.replace('- task_status: partial\n', '')}

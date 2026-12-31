@@ -134,11 +134,11 @@ def validate(text):
     writers = fields(text, 'writer')
     if len(writers) != 1 or not writers[0].strip():
         errors.append('Expected one nonempty writer')
-    if fields(text, 'handoff') == ['ready'] and writers != ['none']:
+    if [value.strip() for value in fields(text, 'handoff')] == ['ready'] and [w.strip() for w in writers] != ['none']:
         errors.append('ready requires writer: none; process inactivity still needs human/agent verification')
     errors.extend(validate_optional(text))
     for section in SECTIONS:
-        pattern = r'^## ' + re.escape(section) + r'\n(.*?)(?=^## |\Z)'
+        pattern = r'^## ' + re.escape(section) + r'(?:\n|\Z)(.*?)(?=^## |\Z)'
         found = re.findall(pattern, text, re.M | re.S)
         if len(found) > 1:
             errors.append('More than one section: ' + section)
