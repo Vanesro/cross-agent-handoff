@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-31T14:13:10+07:00
+- updated_at: 2026-12-31T14:48:22+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -23,10 +23,10 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 ## State
 Done 2026-12-08: PR #4 (9bc8d0b) and PR #5 (8c8d870) merged, main green 9/9 (run 48036827034), branches deleted. No probe trial has run.
 Raw logs of Experiments A and B: NOT FOUND (checked 2026-12-08, temporary folders only; backups not searched). Re-scoring from raw logs is not possible unless a copy turns up; scores, reduced transcripts, review-b.jsonl and the kit remain. Details: trial record, last section.
-Git decoding fix, branch fix/git-output-decoding, NOT merged: tests first (e374626, all 9 hosted jobs failed, run 48085957870; Windows confirmed affected), then the fix in snapshot.py, handoff.py, inject.py. It also covers a Linux non-UTF-8 file name dropping all resume context. PR #6: mergeable, Codex P2 fixed and resolved, PR run 48088252231 green 9/9 on head 90989c0 (the push run of the same commit has one cancelled macOS 3.9 job). Auto-fix on (maintainer, 2026-12-08). Not released. Known limit, left alone: macOS NFD names are still reported as changed.
-External PRs from a contributor fork, reviewed 2026-12-31, both open, not answered; their hosted runs wait for maintainer approval (action_required):
+Git decoding fix: PR #6 merged 2026-12-31 on approval (166b777), main green 9/9 (run 52924725122); branch fix/git-output-decoding kept. Not released (CHANGELOG "Unreleased"). Known limit, left alone: macOS NFD names are still reported as changed.
+External PRs from a contributor fork, reviewed 2026-12-31, both open; changes requested on both 2026-12-31 (maintainer approved); their hosted runs wait for maintainer approval (action_required):
 - PR #8 (Markdown spacing plus SKILL.md step 2 and 4 rewording): safe, 110 tests OK, OK combined with PR #6 (116), SKILL.md 1,571 words. Not only formatting: step 2 drops "processes" from what a checkpoint keeps and softens "the target never justifies dropping unresolved facts".
-- PR #7 (markdownlint CI, contains all of PR #8): 110 tests OK; npm lint not run here. Do not merge as is: its HANDOFF.md is stale (says PR #5 is unmerged and the task is done) and conflicts with PR #6; it makes releases depend on `npm ci` (read-only checks job); lint would also apply to every HANDOFF.md save and, by reading, fail on PR #6's CHANGELOG list spacing.
+- PR #7 (markdownlint CI, contains all of PR #8): 110 tests OK; npm lint not run here. Do not merge as is: its HANDOFF.md is stale (says PR #5 is unmerged and the task is done) and conflicts with main since PR #6; it makes releases depend on `npm ci` (read-only checks job); lint would also apply to every HANDOFF.md save and, by reading, fail on main's CHANGELOG list spacing.
 Plans:
 - docs/roadmap/plan-blocked-process-probe.md (NOT implemented): yes, one skill sentence plus compaction, gated on a 32-run Codex trial.
 - docs/roadmap/plan-shared-git-module.md: shared module not built (F16 closed, F35 tidiness); decoding fix implemented, see its Outcome.
@@ -65,10 +65,10 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Ask the maintainer to approve merging PR #6 (then record it). After that they decide: (1) the answers to PR #8 and PR #7, (2) the blocked-probe plan and its trial quota, (3) the routing block in their other project, (4) whether to release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+Wait for the contributor on PR #8 and #7; review new commits as untrusted before any run. This checkpoint update is committed on local branch docs/record-pr6-merge, not pushed: include it in the next PR. The maintainer decides: (1) whether to merge PR #8 and #7 once revised, (2) the blocked-probe plan and its trial quota, (3) the routing block in their other project, (4) whether to release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
-- 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 (no GitHub action taken).
+- 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 and requested changes, merged PR #6 on approval.
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.
 - 2026-12-06, Claude Code: fixed the watcher event-order finding on PR #4 and re-scored Experiment A (W1 unchanged).
 - 2026-12-05, Claude Code: ran and recorded Experiment B (Codex).
