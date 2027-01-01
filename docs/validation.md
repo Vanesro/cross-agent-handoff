@@ -524,7 +524,8 @@ current routing block against none, project skill installed in both arms.
   both; on Antigravity (16 runs) both blocks did equally well. Limits are in the same record.
 - A review finding on PR #9 (P2: the block no longer asked to check for other writers before ready)
   was accepted and the words restored; a test now requires them (failed first). The 24 Codex runs were
-  repeated: same result in W, W2 and S, 1/6 against 3/6 in S2. The Claude Code and Antigravity runs
-  were not repeated (expired command line login).
+  repeated: same result in W, W2 and S, 1/6 against 3/6 in S2. The 8 Claude Code runs were repeated on
+  2027-01-01 after a new login (a first attempt failed on an expired one): W 4/4, S 4/4, as before.
+  Antigravity was not repeated.
 - Not covered: any real project using the new block, and the effect of the wording
   that was shortened to make room.
