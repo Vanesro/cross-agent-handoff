@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:28:42+07:00
+- updated_at: 2027-01-01T08:28:48+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -49,8 +49,7 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   #1's base once closed #2).
 - PR commands need the owner's GitHub account (`kristianrolando`); the other gh account lacks
   write access.
-Open question for the maintainer: agents and accounts available for live trials (brief
-placeholders unfilled).
+Open question for the maintainer: agents and accounts available for live trials.
 Done 2026-12-05: plugin reinstalled at 0.3.2; the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1 (another project's hooks point at it).
 Writers / operations: none running (2026-12-31).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
@@ -72,5 +71,4 @@ PR #7 and #8 now conflict with main (PR #9 changed AGENTS.md and setup.md): the 
 - 2027-01-01, Claude Code: reviewed PR #10, ran its CI and requested changes.
 - 2027-01-01, Claude Code: fixed the PR #9 review finding, reran the block trial, merged PR #9 on approval.
 - 2026-12-31, Claude Code with Codex and Antigravity as checkers: evaluated real use, changed the helper and the routing block.
-- 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 and requested changes, merged PR #6 on approval.
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.
