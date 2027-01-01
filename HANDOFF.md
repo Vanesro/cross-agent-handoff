@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:12:18+07:00
+- updated_at: 2027-01-01T08:15:56+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,15 +15,16 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-31): evaluate real use across the maintainer's projects, improve the plugin from the evidence, open a PR and STOP. Not allowed: merge, release, tag, force push, touching PR #7 and #8, changing other projects, installs or global config. Public files carry no project names, private paths or log quotes.
-Earlier 2026-12-31: reviewed PR #7 and #8, merged PR #6 on approval. Older tasks: Recent outcomes.
+Latest (2027-01-01): maintainer approved fixing the PR #9 review finding, rerunning the trial and merging PR #9 (done). No release, tag or force push.
+Earlier 2026-12-31: evaluation of real use across the maintainer's projects (PR #9; public files carry no project names, private paths or log quotes); review of PR #7 and #8; PR #6 merged.
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
-PR #9 (feat/real-use-findings, from main 166b777): the maintainer approved the merge on 2027-01-01 once CI is green; check GitHub for the result. No release or tag. Contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Test merge: conflicts with PR #7 and #8 in AGENTS.md and setup.md (#7 also HANDOFF.md).
-Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval. The branch also carries the record commit from docs/record-pr6-merge.
-Git decoding fix: PR #6 merged (166b777), not released (CHANGELOG "Unreleased"). Known limit: macOS NFD names are reported as changed.
-Raw logs of Experiments A and B: NOT FOUND (2026-12-08); scores and kit remain.
+PR #9 merged 2027-01-01 on approval (merge 8c3cc71, 18/18 on head f2b127b, main 9/9 run 53067621142); branch feat/real-use-findings kept. Not released (CHANGELOG "Unreleased"); no tag.
+PR #10 from a contributor fork (lock history after an unterminated append; lock.py, lock.md, test_lock.py): opened 2026-12-31, NOT reviewed.
+PR #9 contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
+Git decoding fix: PR #6 (166b777), unreleased. Known limit: macOS NFD names are reported as changed.
+Raw logs of Experiments A and B: not found; scores and kit remain.
 External PRs from a contributor fork, reviewed 2026-12-31, both open; changes requested on both 2026-12-31 (maintainer approved); their hosted runs wait for maintainer approval (action_required):
 - PR #8 (Markdown spacing plus SKILL.md step 2 and 4 rewording): safe, 110 tests OK, OK combined with PR #6 (116), SKILL.md 1,571 words. Not only formatting: step 2 drops "processes" from what a checkpoint keeps and softens "the target never justifies dropping unresolved facts".
 - PR #7 (markdownlint CI, contains all of PR #8): 110 tests OK; npm lint not run here. Do not merge as is: its HANDOFF.md is stale (says PR #5 is unmerged and the task is done) and conflicts with main since PR #6; it makes releases depend on `npm ci` (read-only checks job); lint would also apply to every HANDOFF.md save and, by reading, fail on main's CHANGELOG list spacing.
@@ -65,9 +66,10 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-PR #9 is to be merged first; PR #7 and #8 then need to resolve the conflicts, and the merged routing block must stay the tested text or be tested again. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #7 and #8 now conflict with main (PR #9 changed AGENTS.md and setup.md): the contributor resolves them; keep the tested routing block or test it again. Wait for them and review new commits as untrusted before any run. This update is committed on local branch docs/record-pr9-merge, not pushed: include it in the next PR. PR #10 waits for a review when the maintainer asks. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
+- 2027-01-01, Claude Code: fixed the PR #9 review finding, reran the block trial, merged PR #9 on approval.
 - 2026-12-31, Claude Code with Codex and Antigravity as checkers: evaluated real use, changed the helper and the routing block.
 - 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 and requested changes, merged PR #6 on approval.
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.
