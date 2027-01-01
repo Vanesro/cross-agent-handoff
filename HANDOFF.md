@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:28:48+07:00
+- updated_at: 2027-01-01T08:44:15+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,7 +15,7 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2027-01-01): maintainer approved fixing the PR #9 review finding, rerunning the trial and merging PR #9 (done). No release, tag or force push.
+Latest (2027-01-01): release everything merged and make the maintainer's projects and installs use the new rules (explicit request: release v0.3.3). Contributor PRs that need changes are not included.
 Earlier 2026-12-31: evaluation of real use across the maintainer's projects (PR #9; public files carry no project names, private paths or log quotes); review of PR #7 and #8; PR #6 merged.
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
@@ -51,7 +51,7 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials.
 Done 2026-12-05: plugin reinstalled at 0.3.2; the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1 (another project's hooks point at it).
-Writers / operations: none running (2026-12-31).
+Writers / operations: Claude Code preparing v0.3.3 on branch release/v0.3.3.
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence

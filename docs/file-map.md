@@ -39,6 +39,7 @@
 | docs/releases/v0.2.0.md | v0.2.0 notes and upgrade steps from v0.1.1 |
 | docs/releases/v0.2.1.md | v0.2.1 notes (token budget) and upgrade steps from v0.2.0 |
 | docs/releases/v0.2.3.md | v0.2.3 notes (small fixes) and upgrade steps from v0.2.2 |
+| docs/releases/v0.3.3.md | v0.3.3 notes (routing block, adapted checkpoints, Git output decoding) and upgrade steps from v0.3.2 |
 | docs/releases/v0.3.2.md | v0.3.2 notes (CLAUDE.md import, writer check, F14, Antigravity systemMessage) and upgrade steps from v0.3.1 |
 | docs/releases/v0.3.1.md | v0.3.1 notes (four small fixes) and upgrade steps from v0.3.0 |
 | docs/releases/v0.3.0.md | v0.3.0 notes (compaction, size hints, doctor) and upgrade steps from v0.2.3 |

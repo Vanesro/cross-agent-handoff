@@ -3,7 +3,11 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
-## Unreleased
+## 0.3.3 (2027-01-01)
+
+A routing block that names the valid `task_status` values and asks before taking over another
+session's files, a helper that no longer rejects adapted checkpoints, and a fix for garbled Git
+output. [Release notes](docs/releases/v0.3.3.md).
 
 Fixed:
 - Git output is decoded the way file names are, not with the locale's encoding. On Windows with an
