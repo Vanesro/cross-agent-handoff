@@ -529,3 +529,15 @@ current routing block against none, project skill installed in both arms.
   Antigravity was not repeated.
 - Not covered: any real project using the new block, and the effect of the wording
   that was shortened to make room.
+
+## v0.3.3 release (2027-01-01)
+
+- Released on the maintainer's request through [PR #11](https://github.com/kristianrolando/cross-agent-handoff/pull/11)
+  (18 of 18 checks), merged as `d2e7da3`; checks on main passed 9 of 9 before the annotated tag
+  `v0.3.3` was pushed. The [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/53072072177)
+  succeeded and the release is marked Latest.
+- On the maintainer's machine the Claude Code plugin (through its marketplace), the Antigravity
+  plugin copy and two project copies of the skill were updated to 0.3.3, and the routing block was
+  replaced in 13 projects after backing up each file. Text outside the block is unchanged; one
+  `CLAUDE.md` that did not load the block gained an `@AGENTS.md` line.
+- Not verified: an agent session in those projects after the update.
