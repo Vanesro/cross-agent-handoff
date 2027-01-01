@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:18:45+07:00
+- updated_at: 2027-01-01T08:18:51+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -22,7 +22,7 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 ## State
 PR #9 merged 2027-01-01 on approval (merge 8c3cc71, 18/18 on head f2b127b, main 9/9 run 53067621142); branch feat/real-use-findings kept. Not released (CHANGELOG "Unreleased"); no tag.
 PR #10 from a contributor fork (lock history after an unterminated append; lock.py, lock.md, test_lock.py): opened 2026-12-31. Reviewed locally 2027-01-01 (head d970d90), nothing posted: fix is sound; one new test fails on macOS (18 lock tests, 1 fail, merged with main) because self.root is unresolved; `.resolve()` in setUp makes all pass. Suggest changes plus a CHANGELOG line. Windows not run; hosted CI awaits maintainer approval.
-PR #9 contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
+PR #9 details: CHANGELOG "Unreleased" and docs/evidence/real-use-2026-12-31.md. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
 Git decoding fix: PR #6 (166b777), unreleased. Known limit: macOS NFD names are reported as changed.
 Raw logs of Experiments A and B: not found; scores and kit remain.
 External PRs from a contributor fork, reviewed 2026-12-31, both open; changes requested on both 2026-12-31 (maintainer approved); their hosted runs wait for maintainer approval (action_required):
@@ -51,7 +51,7 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
-Done 2026-12-05: v0.3.2 branches deleted; plugin reinstalled at 0.3.2 (the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1; another project's hooks point at it); Skills CLI `--copy` route checked; `cah-rewrite` scratch folder deleted with approval.
+Done 2026-12-05: plugin reinstalled at 0.3.2; the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1 (another project's hooks point at it).
 Writers / operations: none running (2026-12-31).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
