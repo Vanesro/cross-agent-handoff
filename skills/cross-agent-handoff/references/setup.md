@@ -26,7 +26,7 @@ Procedure: cross-agent-handoff skill.
 <!-- cross-agent-handoff:end -->
 ```
 
-Projects initialized with v0.1.x or v0.2.0 and v0.2.1 keep their earlier block, which still works; v0.2.2 added the size, reconciliation and clock rules, and the version after v0.3.2 the `task_status` values and the rule about another session's `writer`. Replace an earlier block only after reviewing any local edits. Hooks for automatic snapshots are separate and opt-in; see [hooks.md](hooks.md).
+Projects initialized with v0.1.x or v0.2.0 and v0.2.1 keep their earlier block, which still works; v0.2.2 added the size, reconciliation and clock rules, and v0.3.3 the `task_status` values and the rule about another session's `writer`. Replace an earlier block only after reviewing any local edits. Hooks for automatic snapshots are separate and opt-in; see [hooks.md](hooks.md).
 
 When the project is used with Claude Code, make the project-root `CLAUDE.md` import the block: by default Claude Code reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md` applies, and older versions or some sessions read `CLAUDE.md` only. If `CLAUDE.md` exists and neither imports `AGENTS.md` nor links to it, add one line `@AGENTS.md` and keep every other line as it is. If it is absent, create it with that line only. In `.claude/CLAUDE.md` the import is `@../AGENTS.md`, because a path resolves from the importing file. The import never loads `AGENTS.md` twice, whatever the user's **Project instructions** setting (`/config`; `claude-md-and-agents-md` reads both files); that setting is the user's, so mention it at most and never change it.
 
