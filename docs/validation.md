@@ -522,5 +522,9 @@ current routing block against none, project skill installed in both arms.
 - Routing block trial: on Codex (72 runs) the adopted block stops for another active writer 8/8
   against 0/8 and leaves a valid status 6/6 against 1/6; on Claude Code (16 runs) 4/4 against 0/4 on
   both; on Antigravity (16 runs) both blocks did equally well. Limits are in the same record.
+- A review finding on PR #9 (P2: the block no longer asked to check for other writers before ready)
+  was accepted and the words restored; a test now requires them (failed first). The 24 Codex runs were
+  repeated: same result in W, W2 and S, 1/6 against 3/6 in S2. The Claude Code and Antigravity runs
+  were not repeated (expired command line login).
 - Not covered: any real project using the new block, and the effect of the wording
   that was shortened to make room.

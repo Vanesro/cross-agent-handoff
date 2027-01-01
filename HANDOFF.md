@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-31T15:26:28+07:00
+- updated_at: 2027-01-01T08:06:36+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -55,10 +55,9 @@ Writers / operations: none running (2026-12-31).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
-- 2026-12-31, this branch: 119 tests OK on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean, `claude plugin validate .` passed. Block trial on Codex: stops for another active writer 8/8 (old 0/8), valid status 6/6 (old 1/6). Claude Code 4/4 against 0/4 on both. No difference on Antigravity.
+- 2026-12-31, this branch: 119 tests OK on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean, `claude plugin validate .` passed. Block trial on Codex: stops for another active writer 8/8 (old 0/8), valid status 6/6 (old 1/6). Claude Code 4/4 against 0/4 on both. No difference on Antigravity. Then a Codex review P2 was accepted: writer check restored in the block, Codex rerun (S2 1/6, rest unchanged); Claude Code rerun void, `claude` CLI login expired.
 - Earlier test runs of PR #6, #7 and #8: docs/validation.md.
-- 2026-12-05: v0.3.2 release checks (Package checks 9/9 on main and tag, publish run 47492881517, Latest, notes match), 106 tests on the PR #1 branch, Antigravity CLI 1.5.24 `systemMessage` probes, Python 3.15.2 runner builds: details in docs/validation.md.
-- 2026-12-04: PR #26 (`@AGENTS.md` import, nested AGENTS.md fix 22e25f3, Codex review P2 reproduced on Claude Code 2.1.319) and the pointer/import trial (8/8 both arms on size, clock 8/8 vs 7/8, facts 8/8): docs/validation.md and docs/evidence/live-trial-2026-12-04-claude-md.md.
+- 2026-12-04/05 release and trial checks: docs/validation.md.
 - Live: Claude Code 2.1.318 ran the SessionStart and Stop hooks and the model quoted the
   injected context. StopFailure, PreCompact, guard, Codex and Antigravity hooks not run live.
 - CI lessons: Ubuntu 3.9 needs the pinned ubuntu-24.04 runner; on Windows NUL stdin reports
@@ -72,5 +71,3 @@ Maintainer reviews PR #9 and decides on merging it before or after PR #8 and #7;
 - 2026-12-31, Claude Code with Codex and Antigravity as checkers: evaluated real use, changed the helper and the routing block.
 - 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 and requested changes, merged PR #6 on approval.
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.
-- 2026-12-06, Claude Code: fixed the watcher event-order finding on PR #4 and re-scored Experiment A (W1 unchanged).
-- 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.
