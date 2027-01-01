@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:54:55+07:00
+- updated_at: 2027-01-01T09:01:43+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -22,8 +22,8 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 ## State
 PR #9 merged 2027-01-01 (8c3cc71); released in v0.3.3.
 PR #10 (contributor fork, lock history after an unterminated append): changes requested 2027-01-01 on head d970d90. Fix is sound; one new test fails on macOS and Windows (CI run 52953392758, approved for that reviewed diff; Linux 3/3 pass). `.resolve()` in setUp fixes macOS locally; Windows fix unverified. Also asked for a CHANGELOG line. Not merged.
-PR #9 details: CHANGELOG "Unreleased" and docs/evidence/real-use-2026-12-31.md. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
-Git decoding fix: PR #6 (166b777), unreleased. Known limit: macOS NFD names are reported as changed.
+PR #9 details: docs/releases/v0.3.3.md and docs/evidence/real-use-2026-12-31.md. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
+Git decoding fix: PR #6 (166b777), released in v0.3.3. Known limit: macOS NFD names are reported as changed.
 Raw logs of Experiments A and B: not found; scores and kit remain.
 External PRs from a contributor fork, reviewed 2026-12-31, both open; changes requested on both 2026-12-31 (maintainer approved); their hosted runs wait for maintainer approval (action_required):
 - PR #8 (Markdown spacing plus SKILL.md step 2 and 4 rewording): safe, 110 tests OK, OK combined with PR #6 (116), SKILL.md 1,571 words. Not only formatting: step 2 drops "processes" from what a checkpoint keeps and softens "the target never justifies dropping unresolved facts".
