@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2027-01-01T08:15:56+07:00
+- updated_at: 2027-01-01T08:18:45+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -21,7 +21,7 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 
 ## State
 PR #9 merged 2027-01-01 on approval (merge 8c3cc71, 18/18 on head f2b127b, main 9/9 run 53067621142); branch feat/real-use-findings kept. Not released (CHANGELOG "Unreleased"); no tag.
-PR #10 from a contributor fork (lock history after an unterminated append; lock.py, lock.md, test_lock.py): opened 2026-12-31, NOT reviewed.
+PR #10 from a contributor fork (lock history after an unterminated append; lock.py, lock.md, test_lock.py): opened 2026-12-31. Reviewed locally 2027-01-01 (head d970d90), nothing posted: fix is sound; one new test fails on macOS (18 lock tests, 1 fail, merged with main) because self.root is unresolved; `.resolve()` in setUp makes all pass. Suggest changes plus a CHANGELOG line. Windows not run; hosted CI awaits maintainer approval.
 PR #9 contents: helper warns about adapted checkpoints instead of rejecting them (tests first), new routing block (159 of <160 words) in AGENTS.md and references/setup.md, evidence in docs/evidence/real-use-2026-12-31.md. SKILL.md unchanged. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
 Git decoding fix: PR #6 (166b777), unreleased. Known limit: macOS NFD names are reported as changed.
 Raw logs of Experiments A and B: not found; scores and kit remain.
@@ -66,7 +66,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-PR #7 and #8 now conflict with main (PR #9 changed AGENTS.md and setup.md): the contributor resolves them; keep the tested routing block or test it again. Wait for them and review new commits as untrusted before any run. This update is committed on local branch docs/record-pr9-merge, not pushed: include it in the next PR. PR #10 waits for a review when the maintainer asks. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #7 and #8 now conflict with main (PR #9 changed AGENTS.md and setup.md): the contributor resolves them; keep the tested routing block or test it again. Wait for them and review new commits as untrusted before any run. This update is committed on local branch docs/record-pr9-merge, not pushed: include it in the next PR. The maintainer decides what to post on PR #10. Also open: the blocked-probe plan and its quota (if adopted, put it in the block: the skill was loaded in 4 of 56 sessions), the block in their other projects, a release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2027-01-01, Claude Code: fixed the PR #9 review finding, reran the block trial, merged PR #9 on approval.
