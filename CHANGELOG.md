@@ -3,7 +3,11 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
-## Unreleased
+## 0.3.3 (2027-01-01)
+
+A routing block that names the valid `task_status` values and asks before taking over another
+session's files, a helper that no longer rejects adapted checkpoints, and a fix for garbled Git
+output. [Release notes](docs/releases/v0.3.3.md).
 
 Fixed:
 - Git output is decoded the way file names are, not with the locale's encoding. On Windows with an
@@ -14,6 +18,21 @@ Fixed:
   context; the bytes are shown as `\udcxx` escapes.
 - Commit subjects are read as UTF-8, so a repository that sets `i18n.logOutputEncoding` or
   `i18n.commitEncoding` to a legacy encoding no longer shows them garbled.
+
+- `handoff.py check` and `save` no longer reject a readable checkpoint for an unknown `task_status` or
+  for a missing or renamed section other than `Next`; both are now warnings, also shown in the resume
+  context. Damaged records stay errors: missing or repeated metadata, an unknown `handoff` or
+  `format`, an empty or repeated template section, no `Next`. A file that lost only its last section,
+  `Recent outcomes`, is therefore a warning now. Messages name the valid values.
+- An empty section at the very end of a file is found, and `handoff: ready` with trailing spaces no
+  longer skips the `writer: none` check.
+
+Changed (guidance):
+- The routing block names the five `task_status` values and says to ask the owner before editing
+  another session's files, whatever the elapsed time. It stays under 160 words, so older wording is
+  shorter. The trial found a benefit on Codex and Claude Code, none on Antigravity.
+  Replace an earlier block only after reviewing local edits. Reasons, trial and limits:
+  [real use and routing block trial](docs/evidence/real-use-2026-12-31.md).
 
 Known limit, unchanged: on macOS a name stored in decomposed Unicode form is still reported as
 changed, because Git lists it in composed form.

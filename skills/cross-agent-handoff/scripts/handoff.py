@@ -126,26 +126,48 @@ def validate(text):
     text = text.replace('\r\n', '\n')
     errors = []
     for key, choices in VALUES.items():
-        values = fields(text, key)
-        if len(values) != 1 or values[0] not in choices:
-            errors.append('Expected one valid ' + key)
+        values = [value.strip() for value in fields(text, key)]
+        if len(values) != 1:
+            errors.append('Expected one ' + key + ' line; found {}'.format(len(values)))
+        elif key != 'task_status' and values[0] not in choices:  # task_status wording: structure_hints.
+            errors.append('{} must be one of {}; got {!r}'.format(key, ', '.join(sorted(choices)), values[0]))
     writers = fields(text, 'writer')
     if len(writers) != 1 or not writers[0].strip():
         errors.append('Expected one nonempty writer')
-    if fields(text, 'handoff') == ['ready'] and writers != ['none']:
+    if [value.strip() for value in fields(text, 'handoff')] == ['ready'] and [w.strip() for w in writers] != ['none']:
         errors.append('ready requires writer: none; process inactivity still needs human/agent verification')
     errors.extend(validate_optional(text))
     for section in SECTIONS:
-        pattern = r'^## ' + re.escape(section) + r'\n(.*?)(?=^## |\Z)'
+        pattern = r'^## ' + re.escape(section) + r'(?:\n|\Z)(.*?)(?=^## |\Z)'
         found = re.findall(pattern, text, re.M | re.S)
-        if len(found) != 1 or not found[0].strip():
-            errors.append('Expected one nonempty section: ' + section)
+        if len(found) > 1:
+            errors.append('More than one section: ' + section)
+        elif found and not found[0].strip():
+            errors.append('Empty section: ' + section)
+        elif not found and section == 'Next':  # The last section a successor needs; a cut-off file loses it.
+            errors.append('Expected one nonempty section: Next')
     # Match template placeholders only, so project terms such as SQL REPLACE stay valid.
     if re.search(r'\bREPLACE (?:with|from)\b', text):
         errors.append('Unfilled template: replace every REPLACE instruction')
     if text.count('```') % 2:
         errors.append('Unbalanced code fences')
     return errors
+
+
+def structure_hints(text):
+    """Advisory: wording and headings that differ from the template but may still be complete."""
+    text = text.replace('\r\n', '\n')
+    hints = []
+    status, choices = fields(text, 'task_status'), VALUES['task_status']
+    if len(status) == 1 and status[0].strip() not in choices:
+        hints.append('task_status {!r} is not one of {}; use the closest value (blocked also covers waiting for '
+                     'the owner) and put the detail in State.'.format(status[0].strip(), ', '.join(sorted(choices))))
+    missing = [name for name in SECTIONS if name != 'Next'
+               and not re.search(r'^## ' + re.escape(name) + r'$', text, re.M)]
+    if missing:
+        hints.append('No section named {}; confirm that its content sits under another heading and that the '
+                     'file was not cut off.'.format(', '.join(sorted(missing))))
+    return hints
 
 
 PREAMBLE_WORDS = 100        # Prose between the metadata and the first section.
@@ -205,6 +227,7 @@ def observations(root, text):
         warnings.append('updated_at is in the future; check the clock or the recorded time.')
     if len(text.split()) > WORD_TARGET:
         warnings.append(WORD_WARNING)
+    warnings.extend(structure_hints(text))
     warnings.extend(size_hints(text))
     return warnings
 

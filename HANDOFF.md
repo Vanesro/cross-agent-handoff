@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-31T14:13:10+07:00
+- updated_at: 2027-01-01T09:01:43+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,18 +15,19 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-31): reconcile open work with Git and GitHub, review external PRs #7 and #8, do only local reversible work. Merge, push, GitHub comments or reviews, release, tag and live trials need the maintainer's approval first.
-Earlier 2026-12-08: the maintainer approved the Git decoding fix of docs/roadmap/plan-shared-git-module.md (no shared module): failing test first, push, open a PR, STOP before merge. No release, tag or force push.
-Earlier: 2026-12-06 watcher-order finding on PR #4; 2026-12-05 evidence-gap Experiments A and B, v0.3.2 release (PR #1 to #3).
+Latest (2027-01-01): release v0.3.3 and make the maintainer's projects and installs use the new rules: done.
+Earlier 2026-12-31: evaluation of real use across the maintainer's projects (PR #9; public files carry no project names, private paths or log quotes); review of PR #7 and #8; PR #6 merged.
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
-Done 2026-12-08: PR #4 (9bc8d0b) and PR #5 (8c8d870) merged, main green 9/9 (run 48036827034), branches deleted. No probe trial has run.
-Raw logs of Experiments A and B: NOT FOUND (checked 2026-12-08, temporary folders only; backups not searched). Re-scoring from raw logs is not possible unless a copy turns up; scores, reduced transcripts, review-b.jsonl and the kit remain. Details: trial record, last section.
-Git decoding fix, branch fix/git-output-decoding, NOT merged: tests first (e374626, all 9 hosted jobs failed, run 48085957870; Windows confirmed affected), then the fix in snapshot.py, handoff.py, inject.py. It also covers a Linux non-UTF-8 file name dropping all resume context. PR #6: mergeable, Codex P2 fixed and resolved, PR run 48088252231 green 9/9 on head 90989c0 (the push run of the same commit has one cancelled macOS 3.9 job). Auto-fix on (maintainer, 2026-12-08). Not released. Known limit, left alone: macOS NFD names are still reported as changed.
-External PRs from a contributor fork, reviewed 2026-12-31, both open, not answered; their hosted runs wait for maintainer approval (action_required):
+PR #9 merged 2027-01-01 (8c3cc71); released in v0.3.3.
+PR #10 (contributor fork, lock history after an unterminated append): changes requested 2027-01-01 on head d970d90. Fix is sound; one new test fails on macOS and Windows (CI run 52953392758, approved for that reviewed diff; Linux 3/3 pass). `.resolve()` in setUp fixes macOS locally; Windows fix unverified. Also asked for a CHANGELOG line. Not merged.
+PR #9 details: docs/releases/v0.3.3.md and docs/evidence/real-use-2026-12-31.md. Private report (never publish): laporan.md in the sibling folder cross-agent-handoff-eval.
+Git decoding fix: PR #6 (166b777), released in v0.3.3. Known limit: macOS NFD names are reported as changed.
+Raw logs of Experiments A and B: not found; scores and kit remain.
+External PRs from a contributor fork, reviewed 2026-12-31, both open; changes requested on both 2026-12-31 (maintainer approved); their hosted runs wait for maintainer approval (action_required):
 - PR #8 (Markdown spacing plus SKILL.md step 2 and 4 rewording): safe, 110 tests OK, OK combined with PR #6 (116), SKILL.md 1,571 words. Not only formatting: step 2 drops "processes" from what a checkpoint keeps and softens "the target never justifies dropping unresolved facts".
-- PR #7 (markdownlint CI, contains all of PR #8): 110 tests OK; npm lint not run here. Do not merge as is: its HANDOFF.md is stale (says PR #5 is unmerged and the task is done) and conflicts with PR #6; it makes releases depend on `npm ci` (read-only checks job); lint would also apply to every HANDOFF.md save and, by reading, fail on PR #6's CHANGELOG list spacing.
+- PR #7 (markdownlint CI, contains all of PR #8): 110 tests OK; npm lint not run here. Do not merge as is: its HANDOFF.md is stale (says PR #5 is unmerged and the task is done) and conflicts with main since PR #6; it makes releases depend on `npm ci` (read-only checks job); lint would also apply to every HANDOFF.md save and, by reading, fail on main's CHANGELOG list spacing.
 Plans:
 - docs/roadmap/plan-blocked-process-probe.md (NOT implemented): yes, one skill sentence plus compaction, gated on a 32-run Codex trial.
 - docs/roadmap/plan-shared-git-module.md: shared module not built (F16 closed, F35 tidiness); decoding fix implemented, see its Outcome.
@@ -36,7 +37,8 @@ Released versions, one line each (details in CHANGELOG.md, docs/releases/ and do
 - v0.3.1: PR #22 6b5fc70. Skill-installed trial (PR #23): no measurable difference.
 - v0.3.0: PR #19 7094708 (docs/evidence/live-trial-2026-11-26-routing-block-v2.md).
 - v0.2.3: PR #16 5662150. v0.2.2: PR #12 1d63b79 (docs/evidence/audit-2026-11-26.md). v0.2.1: PR #10 cca0182. v0.2.0: PR #9 de65729.
-Unfinished: the routing block in another of the maintainer's projects (waits for the maintainer). Not done: shared Git module, rolling history, other-host hooks, media manifest, style-tokens template, Beads.
+Maintainer 2027-01-01: follow all of Claude's recommendations without asking. Recorded as: lock, profiles and hooks frozen (fixes yes, no new features, nothing removed); workspace guidance and the blocked-probe sentence deferred until more cases. This is not a release request.
+Not done: shared Git module, rolling history, other-host hooks, media manifest, style-tokens template, Beads. One project with its own handoff system and an active session was left alone.
 Unfinished (optional, maintainer-only): Antigravity App/IDE, a second Claude account, Windows, StopFailure on a real limit, trusted Codex hooks, guard; steps in docs/evidence/live-trial-kit-v0.2.0.md.
 Decisions (maintainer approved 2026-11-08; read conservatively):
 - Hooks are installed only by an explicit command; none ship inside the existing plugin.
@@ -47,17 +49,15 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   #1's base once closed #2).
 - PR commands need the owner's GitHub account (`kristianrolando`); the other gh account lacks
   write access.
-Open question for the maintainer: agents and accounts available for live trials (brief
-placeholders unfilled).
-Done 2026-12-05: v0.3.2 branches deleted; plugin reinstalled at 0.3.2 (the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1; another project's hooks point at it); Skills CLI `--copy` route checked; `cah-rewrite` scratch folder deleted with approval.
-Writers / operations: none running (2026-12-31). A second desktop session had this folder open but idle; no writes of its own seen.
+Open question for the maintainer: agents and accounts available for live trials.
+Done 2027-01-01: v0.3.3 released (tag on d2e7da3, publish run 53072072177). Maintainer machine: Claude plugin, Antigravity plugin copy and two project skill copies at 0.3.3; routing block replaced in 13 projects (backups in the sibling eval folder; their changes are left uncommitted).
+Writers / operations: none running (2027-01-01).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
-- 2026-12-31: 116 tests OK on this branch (one Linux-only skip); PR #7, PR #8 and PR #6+#8 tested in scratch clones after reading the diffs.
-- 2026-12-08: decoding fix, 116 tests OK locally on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean.
-- 2026-12-05: v0.3.2 release checks (Package checks 9/9 on main and tag, publish run 47492881517, Latest, notes match), 106 tests on the PR #1 branch, Antigravity CLI 1.5.24 `systemMessage` probes, Python 3.15.2 runner builds: details in docs/validation.md.
-- 2026-12-04: PR #26 (`@AGENTS.md` import, nested AGENTS.md fix 22e25f3, Codex review P2 reproduced on Claude Code 2.1.319) and the pointer/import trial (8/8 both arms on size, clock 8/8 vs 7/8, facts 8/8): docs/validation.md and docs/evidence/live-trial-2026-12-04-claude-md.md.
+- 2026-12-31, this branch: 119 tests OK on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean, `claude plugin validate .` passed. Block trial on Codex: stops for another active writer 8/8 (old 0/8), valid status 6/6 (old 1/6). Claude Code 4/4 against 0/4 on both. No difference on Antigravity. Then a Codex review P2 was accepted: writer check restored in the block, Codex rerun (S2 1/6, rest unchanged); Claude Code rerun 2027-01-01 after a new login: W 4/4, S 4/4 (first attempt void, expired login).
+- Earlier test runs of PR #6, #7 and #8: docs/validation.md.
+- 2026-12-04/05 release and trial checks: docs/validation.md.
 - Live: Claude Code 2.1.318 ran the SessionStart and Stop hooks and the model quoted the
   injected context. StopFailure, PreCompact, guard, Codex and Antigravity hooks not run live.
 - CI lessons: Ubuntu 3.9 needs the pinned ubuntu-24.04 runner; on Windows NUL stdin reports
@@ -65,11 +65,11 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Ask the maintainer to approve merging PR #6 (then record it). After that they decide: (1) the answers to PR #8 and PR #7, (2) the blocked-probe plan and its trial quota, (3) the routing block in their other project, (4) whether to release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #7 and #8 now conflict with main (PR #9 changed AGENTS.md and setup.md): the contributor resolves them; keep the tested routing block or test it again. Wait for them and review new commits as untrusted before any run. Review new PR #10 commits as untrusted before any run. Open: measure real use of the new block; if the blocked-probe sentence is adopted later, put it in the block (the skill was loaded in 4 of 56 sessions). Never move the v0.1.0 to v0.3.3 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
-- 2026-12-31, Claude Code: reconciled open work, reviewed PR #7 and #8 (no GitHub action taken).
+- 2027-01-01, Claude Code: released v0.3.3 and updated installs and project blocks on request.
+- 2027-01-01, Claude Code: reviewed PR #10, ran its CI and requested changes.
+- 2027-01-01, Claude Code: fixed the PR #9 review finding, reran the block trial, merged PR #9 on approval.
+- 2026-12-31, Claude Code with Codex and Antigravity as checkers: evaluated real use, changed the helper and the routing block.
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.
-- 2026-12-06, Claude Code: fixed the watcher event-order finding on PR #4 and re-scored Experiment A (W1 unchanged).
-- 2026-12-05, Claude Code: ran and recorded Experiment B (Codex).
-- 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.

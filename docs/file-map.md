@@ -39,6 +39,7 @@
 | docs/releases/v0.2.0.md | v0.2.0 notes and upgrade steps from v0.1.1 |
 | docs/releases/v0.2.1.md | v0.2.1 notes (token budget) and upgrade steps from v0.2.0 |
 | docs/releases/v0.2.3.md | v0.2.3 notes (small fixes) and upgrade steps from v0.2.2 |
+| docs/releases/v0.3.3.md | v0.3.3 notes (routing block, adapted checkpoints, Git output decoding) and upgrade steps from v0.3.2 |
 | docs/releases/v0.3.2.md | v0.3.2 notes (CLAUDE.md import, writer check, F14, Antigravity systemMessage) and upgrade steps from v0.3.1 |
 | docs/releases/v0.3.1.md | v0.3.1 notes (four small fixes) and upgrade steps from v0.3.0 |
 | docs/releases/v0.3.0.md | v0.3.0 notes (compaction, size hints, doctor) and upgrade steps from v0.2.3 |
@@ -51,6 +52,7 @@
 | docs/evidence/live-trial-2026-11-26-skill-installed.md | Third trial pass: skill installed or not, with the v0.3.0 block, 16 runs |
 | docs/evidence/live-trial-2026-12-04-claude-md.md | CLAUDE.md pointer or `@AGENTS.md` import, 16 runs, with scores and reduced transcripts |
 | docs/evidence/live-trial-2026-12-05-evidence-gap.md | Plan and result of the unprompted-save (Claude Code) and second-host (Codex) trial; kit in docs/evidence/live-trial-2026-12-05-evidence-gap/ |
+| docs/evidence/real-use-2026-12-31.md | Counts from real sessions on one machine, and the trial behind the current routing block; kit, blocks and scores in docs/evidence/real-use-2026-12-31/ |
 | docs/evidence/audit-2026-11-26.md | Audit of v0.2.1 against four real projects, with its incident record |
 | docs/releases/v0.1.1.md | Expanded host guide, helper and workflow fixes release notes |
 | .github/workflows/ci.yml | GitHub Actions matrix for automatic package/protocol checks |
