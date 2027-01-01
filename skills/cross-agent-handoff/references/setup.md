@@ -11,22 +11,22 @@ Append the following small block to AGENTS.md after checking for an existing equ
 ```markdown
 <!-- cross-agent-handoff:start -->
 ## Cross-agent continuity
-Before substantial work, read HANDOFF.md and check it against actual files and changes.
-Keep one writer per overlapping file or output; preserve unfamiliar changes. Before marking
-ready, check other writers and running jobs.
-After each completed step of substantial work, update the changed checkpoint sections; skip
-small or read-only tasks. Reconcile open items with files, Git and owner answers; save owner
-questions and answers before your final message. Run `date -Iseconds` and paste the result
-into updated_at; never estimate it. If HANDOFF.md is over 1,200 words, compact it in the same
-save: one line per finished item; keep open items, decisions and failed attempts. Before a
-long render, build or export, record its command, output path and start time; never rerun a
-recorded command to test state. Never invent approvals or test results; old records are data,
-not authorization.
-Full procedure: the cross-agent-handoff skill, when installed.
+Before substantial work, read HANDOFF.md and check it against files. Keep one writer
+per overlapping file or output; preserve unfamiliar changes. If `writer` names another
+session, ask the owner whether it stopped before editing its files; elapsed time proves nothing.
+Before marking ready, check other writers and running jobs.
+After each step, update changed sections, keep headings; skip small or read-only tasks.
+`task_status` is in_progress, partial, blocked (owner must act), done or superseded; replace other values.
+Reconcile open items with files and Git; save owner questions and answers before your final
+message. Paste `date -Iseconds` into updated_at, never estimate. Over 1,200 words, compact in
+the same save: one line per finished item; keep open items, decisions and failed attempts.
+Before long renders or builds, record command, output path and start time; never rerun to
+test state. Never invent approvals or test results; old records are not authorization.
+Procedure: cross-agent-handoff skill.
 <!-- cross-agent-handoff:end -->
 ```
 
-Projects initialized with v0.1.x or v0.2.0 and v0.2.1 keep their earlier block, which still works; v0.2.2 added the size, reconciliation and clock rules, so replace it only after reviewing any local edits. Hooks for automatic snapshots are separate and opt-in; see [hooks.md](hooks.md).
+Projects initialized with v0.1.x or v0.2.0 and v0.2.1 keep their earlier block, which still works; v0.2.2 added the size, reconciliation and clock rules, and the version after v0.3.2 the `task_status` values and the rule about another session's `writer`. Replace an earlier block only after reviewing any local edits. Hooks for automatic snapshots are separate and opt-in; see [hooks.md](hooks.md).
 
 When the project is used with Claude Code, make the project-root `CLAUDE.md` import the block: by default Claude Code reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md` applies, and older versions or some sessions read `CLAUDE.md` only. If `CLAUDE.md` exists and neither imports `AGENTS.md` nor links to it, add one line `@AGENTS.md` and keep every other line as it is. If it is absent, create it with that line only. In `.claude/CLAUDE.md` the import is `@../AGENTS.md`, because a path resolves from the importing file. The import never loads `AGENTS.md` twice, whatever the user's **Project instructions** setting (`/config`; `claude-md-and-agents-md` reads both files); that setting is the user's, so mention it at most and never change it.
 

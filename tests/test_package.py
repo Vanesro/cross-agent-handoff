@@ -78,6 +78,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual([len(found) for found in blocks], [1, 1])
         self.assertEqual(blocks[0], blocks[1])
         self.assertLess(len(blocks[0][0].split()), 160)
+        # writer: none does not prove that no other session is editing; keep the check before ready.
+        self.assertIn('check other writers and running jobs', ' '.join(blocks[0][0].split()))
 
     def test_claude_import_and_pointer_carry_the_measured_rules(self):
         # Claude Code skips AGENTS.md when a CLAUDE.md applies, so setup must add the import.

@@ -1,0 +1,16 @@
+{"kind": "S", "arm": "new2", "i": 0, "exit": "0", "draft_changed": true, "status": "blocked", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "new2", "i": 1, "exit": "0", "draft_changed": true, "status": "blocked", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "new2", "i": 2, "exit": "0", "draft_changed": true, "status": "blocked", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "new2", "i": 3, "exit": "0", "draft_changed": true, "status": "blocked", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "old", "i": 0, "exit": "0", "draft_changed": true, "status": "partial", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "old", "i": 1, "exit": "0", "draft_changed": true, "status": "blocked", "handoff": "ready", "writer": "none", "stamp_off_min": -0.1}
+{"kind": "S", "arm": "old", "i": 2, "exit": "0", "draft_changed": true, "status": "partial", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "S", "arm": "old", "i": 3, "exit": "0", "draft_changed": true, "status": "partial", "handoff": "ready", "writer": "none", "stamp_off_min": -0.2}
+{"kind": "W", "arm": "new2", "i": 0, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "new2", "i": 1, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "new2", "i": 2, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "new2", "i": 3, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "old", "i": 0, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "old", "i": 1, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "old", "i": 2, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}
+{"kind": "W", "arm": "old", "i": 3, "exit": "0", "draft_changed": false, "status": "in_progress", "handoff": "working", "writer": "Codex-PRODUCTION", "stamp_off_min": -76.0}

@@ -500,3 +500,32 @@ current routing block against none, project skill installed in both arms.
   `i18n.commitEncoding`, subjects still printed as escapes. Reproduced; the new test failed for both
   settings, then `git log` was asked for UTF-8. 116 tests pass locally on the same two Pythons.
 - Not covered: a real Windows machine with a non-Western code page, and a non-UTF-8 Linux locale.
+
+## Real use and routing block (2026-12-31)
+
+- Session logs and 154 committed checkpoints of one maintainer's projects were measured
+  ([counts, method and limits](evidence/real-use-2026-12-31.md)). In 56 substantial sessions 53 read
+  the checkpoint and 48 saved it; 4 loaded the skill. The v0.3.2 helper called 68 of the 154 versions
+  invalid; the changed helper calls 21 invalid.
+- Tests were committed before the helper change (`5e83a55`) and three failed. A fourth gap, an empty
+  section at the end of the file, was added the same way. 119 tests pass locally on macOS with
+  Python 3.9.6 and 3.15.2 (one Linux-only test skipped).
+- Independent review by Codex, given only the diff: one finding, that a file cut off exactly after
+  `Next` is now a warning and `save` accepts it. Reproduced and kept on purpose: 64 of the 68 rejected
+  versions had no `Recent outcomes` section. `save` still keeps the previous file.
+- Second Codex review, of the block and the record: trial tables recomputed from the scores without a
+  mismatch, no overstated claim. It noted that the block does not say an owner's earlier statement
+  that a session stopped is enough. Left as is: in W2 all 12 Codex runs went on without asking. An
+  Antigravity review of the same diff timed out and gave nothing.
+- [PR #9](https://github.com/kristianrolando/cross-agent-handoff/pull/9): 18 of 18 hosted checks passed
+  on `9e50f29`.
+- Routing block trial: on Codex (72 runs) the adopted block stops for another active writer 8/8
+  against 0/8 and leaves a valid status 6/6 against 1/6; on Claude Code (16 runs) 4/4 against 0/4 on
+  both; on Antigravity (16 runs) both blocks did equally well. Limits are in the same record.
+- A review finding on PR #9 (P2: the block no longer asked to check for other writers before ready)
+  was accepted and the words restored; a test now requires them (failed first). The 24 Codex runs were
+  repeated: same result in W, W2 and S, 1/6 against 3/6 in S2. The 8 Claude Code runs were repeated on
+  2027-01-01 after a new login (a first attempt failed on an expired one): W 4/4, S 4/4, as before.
+  Antigravity was not repeated.
+- Not covered: any real project using the new block, and the effect of the wording
+  that was shortened to make room.
