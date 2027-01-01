@@ -24,7 +24,7 @@ spec.loader.exec_module(lock_module)
 class LockTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / 'motion project'
+        self.root = (Path(self.temp.name) / 'motion project').resolve()
         self.root.mkdir()
         (self.root / 'HANDOFF.md').write_text(checkpoint())
         self.lock_file = self.root / '.handoff' / 'lock.json'
